@@ -1,0 +1,93 @@
+Runner case: package
+Evidence: supplemental reconstructed channel; original log scenario field is baseline
+
+====================================================================================================================
+FINAL 56-GBd PAM4 CDR + ADAPTIVE EQ RECEIVER
+====================================================================================================================
+
+---------------- TEST SCENARIO ----------------
+
+Scenario = baseline
+Frequency offset = 50.0 ppm
+AWGN sigma = 0.02
+RJ = 0.0 UI RMS
+SJ frequency = 0.0 MHz
+SJ amplitude = 0.0 UIpp
+
+---------------- FINAL CDR ----------------
+
+Kp = 0.02
+Ki = 2.5e-05
+TED block = 32 UI
+Feedback latency = 8 UI
+Phase resolution = 0.03125 UI
+
+Detected lock time = 74.98214285714286 ns
+Steady timing equilibrium = -0.17734270833333501 UI
+
+Frequency mean = -50.02406477981274 ppm
+Expected correction = -50.0 ppm
+Frequency std = 11.853941301743879 ppm
+
+Timing bias = -0.17728086635631396 UI
+Timing jitter RMS around steady point = 0.014201963145922801 UI
+
+Measured RJ = 0.0 UI RMS
+
+UI slip samples = 0
+
+---------------- FFE TRAINING ----------------
+
+Hardware noise budget = 0.3 dB
+w1 hardware limit = 0.2674309354536352
+
+FFE after training = [ 1.         -0.26720139]
+FFE early MSE = 0.7991279767351425
+FFE late MSE = 0.7273540623938437
+
+---------------- DFE TRAINING ----------------
+
+DFE after training = [0.35763319 0.08619973 0.08370796]
+DFE early MSE = 0.13009301564602793
+DFE late MSE = 0.09150453614187112
+
+---------------- JOINT DD ----------------
+
+FFE final = [ 1.         -0.26721663]
+FFE shape-noise penalty = 0.29953557832014643 dB
+FFE hardware-limit hit rate = 0.09522
+
+DFE final = [0.35364004 0.08520407 0.08156453]
+DFE tap magnitude sum = 0.5204086424794087
+
+FFE late DD mean = -0.26706606484022205
+FFE late DD std = 0.0003417718473419007
+
+DFE late DD mean = [0.35377655 0.08487472 0.0807283 ]
+DFE late DD std = [0.00072329 0.00087447 0.00117886]
+
+DD observed errors = 1 / 50000
+DD observed SER = 2e-05
+Longest DD error burst = 1
+
+---------------- FINAL VALIDATION ----------------
+
+Validation symbols = 217601
+
+Cluster means = [-2.99454151 -0.99935896  0.9993108   2.99701244]
+Cluster std = [0.30112629 0.30102089 0.29951376 0.30134647]
+
+Eye quality = [3.31344665 3.32815062 3.32473599]
+Worst eye quality = 3.313446654253915
+
+Observed errors = 2 / 217601
+Observed SER = 9.19113423191989e-06
+Longest validation error burst = 1
+
+====================================================================================================================
+
+NOTE:
+Zero observed errors means zero errors were observed
+in this finite simulation run.
+It does NOT imply true SER = 0.
+
