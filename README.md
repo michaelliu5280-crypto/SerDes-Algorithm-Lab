@@ -8,7 +8,7 @@ Exploratory SerDes and digital communication projects covering receiver algorith
 |---|---|---|
 | [01](Project-01-Adaptive-EQ-CDR/) | ML-assisted adaptive EQ and CDR | Available |
 | [02](Project-02-TX-FIR/) | TX FIR equalization and RX-feedback link training | Available |
-| 03 | RX FIR equalization | Planned upload |
+| [03](Project-03-RX-FIR/) | Hardware-constrained RX FIR and ADC margin optimization | Available |
 | 04 | PAM4 threshold adaptation | Planned upload |
 | 05 | First-order digital CDR | Planned upload |
 | 06 | Second-order digital CDR | Planned upload |
