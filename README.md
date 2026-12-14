@@ -13,7 +13,7 @@ Exploratory SerDes and digital communication projects covering receiver algorith
 | [05](Project-05-First-Order-CDR/) | First-order digital PAM4 CDR and residual jitter characterization | Available |
 | [06](Project-06-Second-Order-CDR/) | Second-order digital PAM4 CDR, frequency acquisition and loop characterization | Available |
 | [07](Project-07-Channel-Equalization/) | Hardware-constrained PAM4 channel equalization and integrated CDR/FFE/DFE | Available |
-| 08 | TX/RX AFE behavioral modeling | Planned upload |
+| [08](Project-08-AFE-Modeling/) | TX/RX AFE behavioral modeling and margin sensitivity | Available |
 | 09 | BER, FEC and compliance methodology | Planned upload |
 
 ## Featured capstones

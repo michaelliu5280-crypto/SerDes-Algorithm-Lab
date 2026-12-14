@@ -1,0 +1,147 @@
+
+====================================================================================================
+SIDE PROJECT 8 - FINAL REFERENCE SIMULATION
+====================================================================================================
+
+Running: NOMINAL
+Running: RLM_0.75
+Running: RX_BW_26G
+Running: ENOB_4
+Running: ADC_FS_0.75
+Running: TH_RES_0.70
+Running: COMBINED
+
+==============================================================================================================
+FINAL NOMINAL CONFIGURATION
+==============================================================================================================
+
+TX FIR = [ 0.82 -0.18]
+TX BW = 35.0 GHz
+RLM inner level = 0.85
+RX BW = 32.0 GHz
+CTLE boost = 4.0 dB
+Injected RX offset = 0.350000
+Estimated RX offset = 0.375858
+AGC gain = 0.929868
+
+ADC = 6-bit nominal
+ADC ENOB = 5.0
+ADC FS / Peak = 0.85
+ADC full scale = +/- 1.482947
+ADC step = 0.046342
+ADC internal-noise sigma = 0.023171
+ADC clipping rate = 0.01486990
+
+CDR lock time = 81.268 ns
+CDR frequency mean = -50.063 ppm
+CDR timing RMS = 0.013138 UI
+
+FFE = [-0.09215133  1.         -0.25105266]
+FFE side magnitude = 0.267431
+FFE penalty = 0.300000 dB
+FFE training constraint hit = 0.000000
+FFE DD constraint hit = 0.005340
+
+DFE = [-0.02753049  0.00775398  0.03595608]
+DFE |tap| sum = 0.071241
+
+Estimated final clusters = [-3.04632895 -0.89638316  0.80733731  2.95751076]
+Calibrated thresholds = [-1.97135605 -0.04452293  1.88242403]
+Final thresholds = [-1.97135605 -0.04452293  1.88242403]
+
+Final cluster means = [-3.04548249 -0.89823478  0.80486992  2.95629396]
+Final cluster stds = [0.13752939 0.13837519 0.13666301 0.13645174]
+Decision margins = [1.07412644 0.85371185 0.84939285 1.07386993]
+Normalized decision margins = [7.81015942 6.16954409 6.21523613 7.86996112]
+
+Worst normalized margin = 6.169544
+Per-level SER = [0. 0. 0. 0.]
+Observed errors = 0
+Validation symbols = 117148
+Observed SER = 0.00000000e+00
+
+=================================================================================================================================================
+PROJECT 8 - FINAL VERIFICATION SUMMARY
+=================================================================================================================================================
+
+Case                NormMargin  MarginLoss    ClipRate     Timing    FFEside     DFEsum    Errors           SER
+----------------------------------------------------------------------------------------------------------------
+NOMINAL                 6.1695      0.0000    0.014870   0.013138   0.267431   0.071241         0  0.000000e+00
+RLM_0.75                5.4572      0.7124    0.014749   0.013250   0.261999   0.066703         0  0.000000e+00
+RX_BW_26G               5.5125      0.6571    0.013115   0.014329   0.267431   0.057029         0  0.000000e+00
+ENOB_4                  4.6749      1.4947    0.017064   0.015421   0.264617   0.069322         0  0.000000e+00
+ADC_FS_0.75             5.8059      0.3637    0.079549   0.013653   0.253707   0.074027         0  0.000000e+00
+TH_RES_0.70             1.1010      5.0685    0.014870   0.013138   0.267431   0.071241      3980  3.397412e-02
+COMBINED                3.0807      3.0889    0.040222   0.014490   0.267411   0.056056        35  2.990124e-04
+
+====================================================================================================
+SINGLE-FACTOR SENSITIVITY RANKING
+====================================================================================================
+
+1. TH_RES_0.70       Margin loss = 5.0685   Remaining margin = 1.1010
+2. ENOB_4            Margin loss = 1.4947   Remaining margin = 4.6749
+3. RLM_0.75          Margin loss = 0.7124   Remaining margin = 5.4572
+4. RX_BW_26G         Margin loss = 0.6571   Remaining margin = 5.5125
+5. ADC_FS_0.75       Margin loss = 0.3637   Remaining margin = 5.8059
+
+====================================================================================================
+MODERATE COMBINED-STRESS RESULT
+====================================================================================================
+
+Nominal normalized margin = 6.1695
+Combined normalized margin = 3.0807
+Margin loss = 3.0889
+Remaining margin ratio = 0.4993
+Combined observed errors = 35
+Combined observed SER = 2.99012405e-04
+
+==============================================================================================================
+SIDE PROJECT 8 - FINAL CONCLUSIONS
+==============================================================================================================
+
+1. TX/RX finite bandwidth creates deterministic ISI.
+   CTLE + FFE + DFE can partially compensate it.
+
+2. PAM4 RLM compression reduces vertical level spacing.
+   Threshold calibration can move the boundaries,
+   but cannot restore lost level spacing.
+
+3. RX offset is a common-mode level translation.
+   Offset calibration is the correct owner.
+
+4. CTLE trades ISI reduction against noise enhancement.
+   The selected Project-8 nominal CTLE boost is 4 dB.
+
+5. ADC quantization and ENOB loss create amplitude uncertainty.
+   Digital FFE/DFE cannot truly remove random ADC uncertainty.
+
+6. ADC full-scale trades quantization resolution against clipping.
+   Zero clipping is not automatically the best system operating point.
+
+7. ADC clipping is nonlinear information loss.
+   Once amplitude is clipped, downstream EQ cannot reconstruct
+   the original information perfectly.
+
+8. Slicer-threshold offset directly attacks decision margin.
+   Threshold calibration, not EQ, is the proper correction mechanism.
+
+9. The FFE uses a shared 0.3-dB noise-enhancement budget.
+   Precursor and postcursor taps must share the same hardware resource.
+
+10. Single impairments may individually appear acceptable,
+    while combined moderate impairments can create real errors.
+
+11. Observed SER = 0 means only zero observed errors
+    in the finite simulation window.
+    It does NOT demonstrate true SER = 0.
+
+12. This is a system/architecture-level behavioral model,
+    not a transistor-level or measurement-derived silicon sign-off model.
+
+==============================================================================================================
+SIDE PROJECT 8 - COMPLETED
+==============================================================================================================
+
+Next:
+Side Project 9 - BER / FEC / Compliance Engineering
+
