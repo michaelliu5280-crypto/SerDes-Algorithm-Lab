@@ -1,0 +1,24 @@
+# SerDes Algorithm Lab
+
+Exploratory SerDes and digital communication projects covering receiver algorithms and behavioral modeling, with a focus on design trade-offs and debugging.
+
+## Project index
+
+| Project | Topic | Status |
+|---|---|---|
+| [01](Project-01-Adaptive-EQ-CDR/) | ML-assisted adaptive EQ and CDR | Available |
+| 02 | TX FIR equalization | Planned upload |
+| 03 | RX FIR equalization | Planned upload |
+| 04 | PAM4 threshold adaptation | Planned upload |
+| 05 | First-order digital CDR | Planned upload |
+| 06 | Second-order digital CDR | Planned upload |
+| 07 | Hardware-constrained channel equalization | Planned upload |
+| 08 | TX/RX AFE behavioral modeling | Planned upload |
+| 09 | BER, FEC and compliance methodology | Planned upload |
+
+## Featured capstones
+
+- [112 Gbps PAM4 Full SerDes Link](https://github.com/michaelliu5280-crypto/PAM4-SerDes-Full-Link)
+- [112 Gbps PAM4 Receiver and CDR Characterization](https://github.com/michaelliu5280-crypto/PAM4-SerDes-CDR-Portfolio)
+
+These are behavioral studies, not production hardware validation or standards compliance.
