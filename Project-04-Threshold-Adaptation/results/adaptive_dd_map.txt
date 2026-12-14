@@ -1,0 +1,45 @@
+==========================================
+FINAL ADAPTIVE DD-MAP BENCHMARK
+==========================================
+
+Locked parameters:
+mu_normal = 0.0175
+mu_fast = 0.1
+beta_var = 0.01
+beta_prior = 0.01
+MAP interval = 100
+
+Detector:
+gamma = 0.01
+cm_high = 0.03
+cm_low = 0.02
+FAST confirm = 20
+NORMAL confirm = 200
+
+------------------------------
+SER RESULTS
+------------------------------
+Steady SER region 1 = 0.0035
+Step 1 transient SER = 0.024
+Steady SER region 2 = 0.0034
+Step 2 transient SER = 0.054
+Steady SER region 3 = 0.00295
+
+------------------------------
+TRACKING RESULTS
+------------------------------
+Step 1 detection delay = 62
+Step 2 detection delay = 88
+Step 1 settling time = 600
+Step 2 settling time = 1200
+FAST mode ratio = 0.02453
+
+------------------------------
+FINAL ESTIMATES
+------------------------------
+Final centers = [-3.27215215 -1.25141419  0.70272324  2.71371062]
+Final sigmas = [0.34466214 0.34136323 0.35093933 0.39058479]
+Final priors = [0.19474162 0.31904139 0.26131505 0.22490195]
+Final DD-MAP thresholds = [-2.25397831 -0.29417134  1.69232428]
+Ideal final thresholds = [-2.3 -0.3  1.7]
+Threshold error = [ 0.04602169  0.00582866 -0.00767572]

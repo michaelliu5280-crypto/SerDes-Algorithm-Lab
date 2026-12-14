@@ -1,0 +1,12 @@
+metric,value
+detection_delay1,62
+detection_delay2,88
+settle1,600
+settle2,1200
+fast_count,2453
+N,100000
+fast_ratio,0.02453
+overall_SER,0.00407
+T1_final,-2.253978310223159
+T2_final,-0.29417134121380983
+T3_final,1.692324281134646

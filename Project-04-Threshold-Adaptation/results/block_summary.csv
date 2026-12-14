@@ -1,0 +1,7 @@
+metric,value
+peak_ser_step1,0.007
+peak_ser_step2,0.014
+avg_steady_ser,0.0032000000000000006
+std_T2,0.3407671552896509
+switch_count,14
+steady_T2_residual_std,0.008539092465851836

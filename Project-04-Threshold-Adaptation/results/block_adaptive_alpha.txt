@@ -1,0 +1,28 @@
+===================================
+Adaptive Alpha Characterization
+===================================
+
+Peak SER after 0 -> +0.6 step:
+0.007
+
+Peak SER after +0.6 -> -0.3 step:
+0.014
+
+Average steady-state SER:
+0.0032000000000000006
+
+Steady-state T2 standard deviation:
+0.3407671552896509
+
+Average steady SER when alpha = 0.05:
+0.0032794117647058823
+Number of alpha = 0.05 steady blocks:
+68
+
+Average steady SER when alpha = 0.20:
+0.0005
+Number of alpha = 0.20 steady blocks:
+2
+
+Total alpha switching count:
+14
