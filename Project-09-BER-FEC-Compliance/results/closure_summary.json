@@ -1,0 +1,15 @@
+{
+  "zero_error_upper_exact": 2.995687401941005e-05,
+  "zero_error_upper_rule3": 3e-05,
+  "vertical_worst_Q": 6.169316375198727,
+  "horizontal_left": -0.14443520502573257,
+  "horizontal_right": 0.03207583463031268,
+  "horizontal_opening": 0.17651103965604525,
+  "horizontal_opening_ps": 3.1519828510008083,
+  "cliff_pre_ber": 0.01202,
+  "iid_fec_post": 4.33e-06,
+  "burst_fec_post": 0.001002,
+  "overall_status": "PASS WITH OPEN RISK",
+  "vertical_worst_eye": "Middle",
+  "evidence_scope": "Recalculated from original closure inputs; historical arrays are not re-simulated."
+}

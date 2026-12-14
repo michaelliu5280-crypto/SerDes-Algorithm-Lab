@@ -1,0 +1,7 @@
+frequency_mhz,ber_boundary_estimate_or_lower_bound_ui_pp,right_censored,last_tested_pass_ui_pp,first_tested_fail_ui_pp,slip_proxy_boundary_estimate_or_lower_bound_ui_pp,slip_proxy_right_censored,teaching_mask_ui_pp,last_pass_meets_mask
+4.0,4.0,True,4,,4.0,True,4.0,True
+20.0,0.775,False,0.75,0.8,4.0,True,0.5,True
+73.5,0.225,False,0.2,0.25,2.525,False,0.2,True
+200.0,0.125,False,0.1,0.15,1.275,False,0.1,True
+500.0,0.075,False,0.05,0.1,1.025,False,0.05,True
+1000.0,0.075,False,0.05,0.1,1.025,False,0.05,True

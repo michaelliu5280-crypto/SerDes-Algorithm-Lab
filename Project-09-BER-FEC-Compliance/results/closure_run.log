@@ -1,0 +1,189 @@
+
+==============================================================================================================
+SIDE PROJECT 9 - FINAL BER / FEC / COMPLIANCE REPORT
+==============================================================================================================
+
+Baud rate                 = 56.0 GBd
+Unit Interval             = 17.8571 ps
+PAM4 bits / symbol        = 2
+
+==============================================================================================================
+PHASE 9.1 - BER / SER STATISTICS
+==============================================================================================================
+
+Example observation length      = 100,000 symbols
+Observed symbol errors          = 0
+Observed SER                    = 0 observed errors
+95% SER upper bound (exact)     = 2.995687e-05
+95% SER upper bound (3/N)       = 3.000000e-05
+
+Engineering rule:
+  Zero observed errors DOES NOT imply true BER/SER = 0.
+
+Gray-coded PAM4:
+  -3 -> 00
+  -1 -> 01
+  +1 -> 11
+  +3 -> 10
+
+Nearest-neighbor high-SNR approximation:
+  BER ~= SER / 2
+
+==============================================================================================================
+PHASE 9.2 - EYE MARGIN ENGINEERING
+==============================================================================================================
+
+VERTICAL MARGIN
+-----------------------------------------------------------------------------------------------
+         Eye       Spacing      Low Margin     High Margin       Low Q      High Q     Worst Q
+       Lower      2.147250        1.074120        1.073130      7.8101      7.7550      7.7550
+      Middle      1.703100        0.853710        0.849390      6.1693      6.2154      6.1693
+       Upper      2.151420        1.077550        1.073870      7.8849      7.8701      7.8701
+
+Worst vertical eye        = Middle
+Worst normalized margin   = 6.1693 sigma
+
+==============================================================================================================
+PHASE 9.3 - BATHTUB CURVE
+==============================================================================================================
+
+BER target                 = 1.0e-03
+Left BER edge              = -0.144435 UI
+Right BER edge             = 0.032076 UI
+Horizontal opening         = 0.176511 UI
+Horizontal opening         = 3.1520 ps
+
+Important finding:
+  Aggregate-Gaussian bathtub was rejected because
+  deterministic data-dependent ISI inflated aggregate sigma.
+
+  Transition-conditioned statistics provided the better
+  physical interpretation.
+
+==============================================================================================================
+PHASE 9.4 - BER-QUALIFIED JTOL
+==============================================================================================================
+
+Locked CDR Kp              = 0.02
+Locked CDR Ki              = 2.5e-05
+
+   Freq(MHz)      BER JTOL     Slip JTOL      Required      Status
+----------------------------------------------------------------------
+         4.0        >4.000         4.000         4.000        PASS
+        20.0         0.775         4.000         0.500        PASS
+        73.5         0.225         2.525         0.200        PASS
+       200.0         0.125         1.275         0.100        PASS
+       500.0         0.075         1.025         0.050        PASS
+      1000.0         0.075         1.025         0.050        PASS
+
+Key JTOL conclusion:
+  CDR locked / Slip=False does NOT guarantee link BER compliance.
+
+  BER can fail long before a 0.5 UI cycle-slip proxy is reached.
+
+==============================================================================================================
+PHASE 9.5 - PRE-FEC / POST-FEC
+==============================================================================================================
+
+Behavioral codeword length = 544 bits
+Correction capability      = 15 bit errors / codeword
+
+IID assumption:
+  K ~ Binomial(n, p)
+
+Decoder:
+  K <= 15 -> corrected
+  K >  15 -> codeword failure
+
+Teaching FEC-cliff indicator = CW fail >= 1e-03
+Approximate cliff begins     = Pre-FEC BER ~ 1.202e-02
+
+Same ~1e-3 Pre-FEC BER:
+
+IID:
+  Pre-FEC BER              = 1.001808e-03
+  Post-FEC BER             = 0 observed errors
+
+Burst:
+  Pre-FEC BER              = 1.002451e-03
+  Post-FEC BER             = 1.002451e-03
+
+Therefore:
+  Same Pre-FEC BER does NOT imply same FEC performance.
+
+FEC performance depends on:
+  n, t, Pre-FEC BER, and error correlation / burstiness.
+
+==============================================================================================================
+PHASE 9.6 - FINAL SIGN-OFF MATRIX
+==============================================================================================================
+
+Item                      Requirement                             Result                  Status      
+------------------------------------------------------------------------------------------------------
+Vertical Margin           Q >= 3.0                                6.1693                  PASS        
+Horizontal Margin         >= 0.150 UI @ BER=1e-3                  0.1765 UI               PASS        
+BER-qualified JTOL        Meet project JTOL mask                  All frequency points    PASS        
+IID FEC                   Post-FEC BER <= 1e-5                    4.330e-06               PASS        
+Burst FEC                 Post-FEC BER <= 1e-5                    1.002e-03               FAIL        
+
+==============================================================================================================
+PROJECT 9 OVERALL STATUS = PASS WITH OPEN RISK
+==============================================================================================================
+
+OPEN RISK:
+
+Burst-error robustness is insufficient for the
+current simple bounded-distance FEC model.
+
+Root cause:
+  Burst errors concentrate many bit errors
+  into one codeword and can exceed t = 15.
+
+Potential mitigation:
+  1. Interleaving
+  2. Stronger FEC
+  3. Reduce burst-error source in the link
+
+==============================================================================================================
+PROJECT 9 - FINAL ENGINEERING CONCLUSIONS
+==============================================================================================================
+
+1. Finite zero-error simulation does not prove BER = 0.
+   Confidence bounds must be reported.
+
+2. Vertical margin must be normalized relative to
+   statistical cluster spread.
+
+3. Horizontal margin is BER-dependent.
+   Geometric eye opening alone is insufficient.
+
+4. A bathtub curve is BER versus sampling phase.
+
+5. Aggregate Gaussian modeling can fail when
+   deterministic data-dependent ISI dominates cluster spread.
+
+6. Conditional statistics expose transition-dependent
+   sub-clusters and provide better physical insight.
+
+7. CDR lock does not guarantee BER compliance.
+   BER can fail long before cycle slip.
+
+8. JTOL must be evaluated versus jitter frequency.
+
+9. FEC creates a cliff because the error-count
+   distribution tail crosses the correction capability.
+
+10. Pre-FEC BER alone does not fully determine FEC performance.
+    Error correlation and burstiness also matter.
+
+==============================================================================================================
+SIDE PROJECT 9 COMPLETE
+==============================================================================================================
+
+Final status:
+    PASS WITH OPEN RISK
+
+Next:
+    SIDE PROJECT 10
+    FULL SERDES LINK DESIGN & SIGN-OFF CAPSTONE
+

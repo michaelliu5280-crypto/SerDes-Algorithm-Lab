@@ -1,0 +1,7 @@
+target_pre_ber,model,codewords,input_bit_errors,observed_pre_ber,residual_bit_errors,observed_post_ber,failed_codewords,cw_fail_rate,max_errors_per_word
+0.001,uniform_fixed_count,30000,16320,0.001,0,0.0,0,0.0,6
+0.001,contained_20bit_bursts,30000,16320,0.001,16320,0.001,801,0.0267,40
+0.003,uniform_fixed_count,30000,48960,0.003,0,0.0,0,0.0,9
+0.003,contained_20bit_bursts,30000,48960,0.003,48960,0.003,2341,0.07803333333333333,60
+0.01,uniform_fixed_count,30000,163200,0.01,48,2.9411764705882355e-06,3,0.0001,16
+0.01,contained_20bit_bursts,30000,163200,0.01,163200,0.01,7173,0.2391,100

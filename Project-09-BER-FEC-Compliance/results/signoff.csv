@@ -1,0 +1,6 @@
+item,requirement,result,status
+Vertical Margin,Q >= 3.0,6.1693,PASS
+Horizontal Margin,>= 0.150 UI @ BER=1e-3,0.1765 UI,PASS
+BER-qualified JTOL,Meet project JTOL mask,All frequency points,PASS
+IID FEC,Post-FEC BER <= 1e-5,4.330e-06,PASS
+Burst FEC,Post-FEC BER <= 1e-5,1.002e-03,FAIL

@@ -1,0 +1,8 @@
+{
+  "seed_awgn": 901,
+  "seed_bathtub": 902,
+  "seed_fec": 903,
+  "training_best_phase_ui": 0.4625,
+  "scipy": "1.17.0",
+  "note": "Supplemental models; no historical seed or original early-stage scripts available."
+}

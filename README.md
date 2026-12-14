@@ -14,7 +14,7 @@ Exploratory SerDes and digital communication projects covering receiver algorith
 | [06](Project-06-Second-Order-CDR/) | Second-order digital PAM4 CDR, frequency acquisition and loop characterization | Available |
 | [07](Project-07-Channel-Equalization/) | Hardware-constrained PAM4 channel equalization and integrated CDR/FFE/DFE | Available |
 | [08](Project-08-AFE-Modeling/) | TX/RX AFE behavioral modeling and margin sensitivity | Available |
-| 09 | BER, FEC and compliance methodology | Planned upload |
+| [09](Project-09-BER-FEC-Compliance/) | PAM4 BER, bathtub, JTOL, FEC and compliance-style verification | Available |
 
 ## Featured capstones
 
