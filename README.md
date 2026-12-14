@@ -12,7 +12,7 @@ Exploratory SerDes and digital communication projects covering receiver algorith
 | [04](Project-04-Threshold-Adaptation/) | Adaptive decision-directed MAP PAM4 threshold tracking | Available |
 | [05](Project-05-First-Order-CDR/) | First-order digital PAM4 CDR and residual jitter characterization | Available |
 | [06](Project-06-Second-Order-CDR/) | Second-order digital PAM4 CDR, frequency acquisition and loop characterization | Available |
-| 07 | Hardware-constrained channel equalization | Planned upload |
+| [07](Project-07-Channel-Equalization/) | Hardware-constrained PAM4 channel equalization and integrated CDR/FFE/DFE | Available |
 | 08 | TX/RX AFE behavioral modeling | Planned upload |
 | 09 | BER, FEC and compliance methodology | Planned upload |
 
