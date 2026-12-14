@@ -1,0 +1,8 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "bandwidth_MHz": 74.44075244699225,
+  "peak_sampled_MHz": 200.0,
+  "peak_sampled_dB": 1.1545592698109015
+}

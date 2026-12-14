@@ -1,0 +1,10 @@
+{
+  "original_source_sha256": "67accb95bd9111711edbbde860706e1a3680fb32940294681cec4ba76745c0e6",
+  "source_byte_identical": true,
+  "showcase_executions": 2,
+  "five_measured_csv_files_identical": true,
+  "showcase_log_identical": true,
+  "supplemental_scripts_executed": 2,
+  "intra_project_markdown_links_valid": true,
+  "notes": "Historical scripts not available. Cross-project links assume Projects 01\u201305 already uploaded. Supplemental sweeps executed once each."
+}

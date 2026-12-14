@@ -1,0 +1,180 @@
+
+============================================================================
+REALISTIC SECOND-ORDER DIGITAL PAM4 CDR
+============================================================================
+
+56 GBd PAM4 / 112G-class receiver
+
+FINAL CDR:
+Kp = 0.02
+Ki = 2.5e-05
+Block processing = 32 UI
+Feedback latency = 8 UI
+Phase resolution = 0.25 sample = 0.03125 UI
+
+
+============================================================================
+TEST 1 - TRACKING BANDWIDTH / JITTER PEAKING
+============================================================================
+
+   Freq(MHz)         H_res     H_res(dB)
+----------------------------------------
+         4.0        0.0180       -34.877
+        40.0        0.4275        -7.382
+        60.0        0.6053        -4.361
+        73.5        0.7037        -3.053
+       120.0        0.9490        -0.454
+       200.0        1.1422         1.155
+
+Estimated second-order tracking BW = 74.44075244699225 MHz
+Maximum measured peaking = 1.1545592698109015 dB @ 200.0 MHz
+
+============================================================================
+TEST 2 - CHANNEL STRESS
+============================================================================
+
+             Channel  Span(UI)    Errors     Count       Obs.SER    FreqMean
+--------------------------------------------------------------------------------
+        A - Baseline     0.875         0     95000  0.000000e+00      -49.25
+          B - Medium     3.125       902     95000  9.494737e-03      -49.25
+     C - Challenging     3.125      2868     95000  3.018947e-02      -49.25
+
+============================================================================
+TEST 3 - SJ STRESS
+============================================================================
+
+      Freq    UIpp      Hres    Hres(dB)     RMS(UI)    Errors
+--------------------------------------------------------------------
+       4.0    0.30     0.015     -36.446      0.0139         0
+      73.5    0.30     0.772      -2.246      0.0838         0
+     200.0    0.30     1.194       1.542      0.1287         0
+
+============================================================================
+TEST 4 - RJ STRESS
+============================================================================
+
+  RJ(UI RMS)     TimingRMS     FreqStd    Errors
+----------------------------------------------------
+      0.0050        0.0117       10.11         0
+      0.0100        0.0138       10.18         0
+      0.0200        0.0199       10.49         0
+
+============================================================================
+TEST 5 - STATIC FREQUENCY OFFSET
+============================================================================
+
+   Input ppm    Expected    FreqMean     FreqStd     RMS(UI)    Slip
+------------------------------------------------------------------------
+          50         -50      -49.64       10.49     0.01380       0
+         250        -250     -249.61        9.22     0.01261       0
+         500        -500     -499.41        8.79     0.01255       0
+
+============================================================================
+TEST 6 - +500 ppm -> -500 ppm FREQUENCY STEP
+============================================================================
+
+Initial acquisition = 60.55357142857142 ns
+Reacquisition = 62.55357142857143 ns
+Overshoot = 13.743565372783364 ppm
+Post-step frequency mean = 499.9481674952593 ppm
+Post-step frequency std = 8.806111272104651 ppm
+Post-step timing RMS = 0.012467855185770763 UI
+Post-step UI slip = 0
+
+============================================================================
+TEST 7 - COMBINED SEVERE STRESS / NO EQ
+============================================================================
+
+Medium channel
++500 ppm
+RJ = 0.02 UI RMS
+SJ = 73.5 MHz / 0.15 UIpp
+AWGN sigma = 0.05
+
+Observed SER = 0.7142272727272727
+Frequency mean = -499.9501043902727 ppm
+Frequency std = 47.428948925671406 ppm
+Timing RMS = 0.378996656660248 UI
+UI slip = 1
+
+Result = SYSTEM LIMITED WITHOUT EQUALIZATION
+
+======================================================================================
+FINAL PROJECT SUMMARY
+======================================================================================
+
+ARCHITECTURE
+------------
+2D coarse UI/phase acquisition
+-> PAM4 slicer calibration
+-> Early-Late TED
+-> Second-order PI CDR
+
+FINAL PARAMETERS
+----------------
+Kp = 0.02
+Ki = 2.5e-05
+Block size = 32 UI
+Feedback latency = 8 UI
+Phase resolution = 0.03125 UI
+
+CORE PERFORMANCE
+----------------
+First-order effective BW ~ 83.0 MHz
+Second-order effective BW ~ 74.44075244699225 MHz
+Second-order 200 MHz peaking ~ 1.1545592698109015 dB
++500 -> -500 ppm reacquisition ~ 62.55357142857143 ns
+Frequency step overshoot ~ 13.743565372783364 ppm
+
+ROBUSTNESS
+----------
+Channel stress:
+  CDR remains frequency locked as ISI increases.
+  Residual channel errors become EQ-limited.
+
+SJ stress:
+  Low-frequency SJ strongly suppressed.
+  ~73.5 MHz is the tracking boundary.
+  High-frequency SJ shows jitter peaking.
+
+RJ stress:
+  Random jitter remains mainly as residual timing noise.
+
+Frequency stress:
+  +50 / +250 / +500 ppm successfully tracked.
+  +500 -> -500 ppm successfully reacquired with no slip.
+
+Combined severe stress:
+  Phase/UI slip occurs without equalization.
+  Frequency integrator still tracks ~500 ppm.
+  Failure is phase/system-level, not frequency acquisition.
+
+======================================================================================
+PROJECT STATUS : COMPLETED
+======================================================================================
+
+============================================================
+FINAL CONCLUSION
+============================================================
+
+The second-order CDR trades a modest amount of
+high-frequency tracking bandwidth for true frequency
+acquisition and strong low-frequency / ppm tracking.
+
+The final Kp/Ki operating point provides:
+- good damping
+- low frequency-state noise
+- ~73.5 MHz effective tracking bandwidth
+- successful +/-500 ppm frequency tracking
+- successful 1000 ppm frequency reversal
+
+The final robustness limit is reached when severe
+channel ISI and multiple jitter sources are combined
+without equalization.
+
+This boundary belongs to the complete SerDes receiver,
+not to frequency acquisition alone.
+
+============================================================
+SIDE PROJECT COMPLETE
+============================================================
