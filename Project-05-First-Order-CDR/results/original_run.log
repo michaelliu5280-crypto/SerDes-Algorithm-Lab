@@ -1,0 +1,36 @@
+
+FINAL JTOL VALIDATION
+--------------------------------------------------------------------------------------------
+SJ Case                        Lock(ns)      Post SER    RMS(UI)    Slip    Result
+--------------------------------------------------------------------------------------------
+1.333 MHz / 0.15 UIpp             0.714      0.00e+00    0.01519       0      PASS
+4 MHz / 0.05 UIpp                 0.714      0.00e+00    0.01533       0      PASS
+40 MHz / 0.05 UIpp                0.714      0.00e+00    0.01674       0      PASS
+
+FIRST-ORDER CDR TRACKING BANDWIDTH
+------------------------------------------------------------------------
+    4.0 MHz : H_res=0.0243,  -32.29 dB
+   12.0 MHz : H_res=0.1329,  -17.53 dB
+   40.0 MHz : H_res=0.3966,   -8.03 dB
+   80.0 MHz : H_res=0.6785,   -3.37 dB
+   83.0 MHz : H_res=0.7030,   -3.06 dB
+  120.0 MHz : H_res=0.8557,   -1.35 dB
+
+========================================================================
+FINAL PROJECT SUMMARY
+========================================================================
+Architecture       : First-order digital PAM4 CDR
+Baud rate          : 56 GBd
+TED                : Early-Late
+Block update       : 32 UI
+Feedback latency   : 8 UI
+Phase resolution   : 1/32 UI
+RJ                 : 0.01 UI RMS
+AWGN proxy         : sigma = 0.05
+Clock offset       : 50 ppm
+Measured lock time : ~40 UI = ~0.714 ns
+Measured BW        : ~83 MHz (-3 dB)
+Realistic JTOL     : 3 / 3 cases PASS
+UI slips           : 0 in final validation cases
+Post-lock errors   : 0 observed in current validation runs
+========================================================================

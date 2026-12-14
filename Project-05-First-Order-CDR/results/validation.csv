@@ -1,0 +1,4 @@
+case,frequency_hz,sj_ui_pp,symbols,lock_index,lock_confirmation_index,lock_ns,total_errors,total_ser,post_lock_symbols,post_lock_errors,post_lock_ser,wrapped_rms_ui,mean_ui_slip_proxy,post_lock_nonzero_nearest_ui_samples,post_lock_nearest_ui_changes,post_lock_max_abs_unwrapped_ui,iid_zero_error_upper95,error_indices,original_pass
+1.333 MHz / 0.15 UIpp,1333000.0,0.15,100000,40,239,0.7142857142857143,4,4e-05,99960,0,0.0,0.015189485309031074,0,0,0,0.21662884893362389,2.996886138439958e-05,13;28;32;35,True
+4 MHz / 0.05 UIpp,4000000.0,0.05,100000,40,239,0.7142857142857143,4,4e-05,99960,0,0.0,0.015327912218011734,0,0,0,0.21663405126298585,2.996886138439958e-05,13;28;32;35,True
+40 MHz / 0.05 UIpp,40000000.0,0.05,100000,40,239,0.7142857142857143,4,4e-05,99960,0,0.0,0.01673881260214087,0,0,0,0.1965308702697257,2.996886138439958e-05,13;28;32;35,True
